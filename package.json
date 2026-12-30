@@ -1,0 +1,11 @@
+{
+  "name": "commit-rewind",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/embed.mjs && node scripts/dev.mjs",
+    "build": "node scripts/embed.mjs && bash scripts/build.sh",
+    "validate": "node scripts/validate-artifact.mjs",
+    "test": "node scripts/embed.mjs && node scripts/test.mjs && node scripts/test-dash.mjs"
+  }
+}

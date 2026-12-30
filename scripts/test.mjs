@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import worker,{daysForYear,parseCalendar,metrics} from '../worker/index.js';
+const now=new Date('2026-12-30T12:00:00Z');
+const ds=daysForYear(2024,now);assert.equal(ds.length,366);
+const html=ds.map((d,i)=>'<td data-date="'+d+'" id="day-'+i+'"></td><tool-tip for="day-'+i+'">'+(i<5?'2 contributions':'No contributions')+' on test.</tool-tip>').join('');
+const parsed=parseCalendar(html,2024,now);assert.equal(parsed.total,10);assert.equal(metrics(parsed.days).longest,5);assert.equal(metrics(parsed.days).active,5);assert.equal(metrics(parsed.days).peak.count,2);
+assert.throws(()=>parseCalendar(html.replace('data-date="2024-01-02"','data-date="2023-01-02"'),2024,now),/complete visible calendar/);
+const noActivity=metrics([{date:'2024-01-01',count:0}]);assert.equal(noActivity.peak,null);assert.equal(noActivity.busiestMonth,null);
+const response=await worker.fetch(new Request('https://example.test/api/recap?user=https%3A%2F%2Fexample.com&year=2024'));assert.equal(response.status,400);
+const landing=await worker.fetch(new Request('https://example.test/'));assert.equal(landing.status,200);const page=await landing.text();assert.match(page,/LOAD MY REWIND/);
+const cssPath=page.match(/href="(\/assets\/style-[a-f0-9]{12}\.css)"/)[1];
+const jsPath=page.match(/src="(\/assets\/app-[a-f0-9]{12}\.js)"/)[1];
+const cssRes=await worker.fetch(new Request('https://example.test'+cssPath));
+assert.equal(cssRes.status,200);assert.match(await cssRes.text(),/Readability at native browser zoom/);assert.match(cssRes.headers.get('Cache-Control'),/immutable/);
+const jsRes=await worker.fetch(new Request('https://example.test'+jsPath));assert.equal(jsRes.status,200);
+console.log('Passed calendar coverage, leap year, contribution totals, streak, no-activity, input validation, and landing route checks.');

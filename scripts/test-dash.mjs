@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {DashModel} from '../src/arcade-engine.mjs';
+const m=new DashModel(()=>.5);
+m.blocks=[];m.spawnTimer=999;m.player=2;m.target=2;
+const hit=type=>{m.blocks=[{id:99,lane:2,y:271,type}];return m.step(.04)};
+assert.equal(hit('commit')[0].kind,'collect');assert.equal(m.score,10);
+hit('commit');hit('commit');assert.equal(m.combo,3);assert.equal(m.multiplier,2);assert.equal(m.score,40);
+hit('gold');assert.equal(m.score,100);assert.equal(m.caught,4);
+hit('shield');assert.equal(m.shield,1);const before=m.lives;
+assert.equal(hit('bug')[0].kind,'blocked');assert.equal(m.shield,0);assert.equal(m.lives,before);
+assert.equal(hit('bug')[0].kind,'damage');assert.equal(m.lives,before-1);assert.equal(m.combo,0);
+m.move(-1);assert.equal(m.target,1);m.lane(4);assert.equal(m.target,4);
+m.blocks=[];m.spawnTimer=999;m.elapsed=24.99;m.step(.05);assert.equal(m.done,true);assert.equal(m.remaining,0);
+m.reset();assert.equal(m.done,false);assert.equal(m.score,0);assert.equal(m.lives,3);assert.equal(m.elapsed,0);
+const severe=new DashModel(()=>.5);severe.spawnTimer=999;for(let i=0;i<3;i++){severe.blocks=[{id:i,lane:2,y:271,type:'bug'}];severe.step(.045)}assert.equal(severe.done,true);assert.equal(severe.lives,0);
+console.log('Bug Rush passed: catches, gold PR, combos, shield, bug damage, lane movement, timer, game over and reset.');

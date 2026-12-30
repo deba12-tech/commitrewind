@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark">
+<title>CommitRewind — Your year in code</title><meta name="description" content="Replay your real GitHub year as an interactive, retro arcade-style recap. No sign-in required.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-head" id="siteHead">
+<a class="brand" href="/" aria-label="CommitRewind home"><span class="brand-mark" aria-hidden="true">↶</span><span>COMMIT<span class="brand-accent">REWIND</span></span></a>
+<nav><a href="#how">How it works</a><a href="#data">Data &amp; privacy</a></nav>
+<div class="head-actions"><span class="edition"><span class="led"></span> YEAR IN CODE</span><button class="sound-toggle" data-sound-toggle type="button" aria-pressed="true">SFX ON</button></div>
+</header>
+<main id="landing">
+<section class="hero">
+ <div class="hero-grid">
+  <div class="hero-copy">
+   <span class="stamp">ANNUAL SAVE FILE <b>01</b></span>
+   <h1>YOU MADE<br> <span>THAT</span><br><span class="hero-last">HAPPEN.</span></h1>
+   <p>Late-night fixes. First commits. Tiny wins that turned into big things. Your year on GitHub deserves its own end credits.</p>
+   <form id="profileForm" novalidate>
+    <label for="profile">GITHUB PROFILE</label>
+    <div class="field-wrap"><span class="field-prefix">@</span><input id="profile" name="profile" placeholder="username or github.com/username" autocomplete="off" spellcheck="false" required></div>
+    <div class="form-row"><label class="year-label">SELECT YEAR<select id="year" name="year" aria-label="Recap year"></select></label><button type="submit" class="start-btn" id="start">LOAD MY REWIND <span class="play-symbol" aria-hidden="true">▶</span></button></div>
+    <p class="form-note">No login. Public GitHub activity only.</p>
+    <div class="form-error" id="error" role="alert" hidden></div>
+   </form>
+  </div>
+  <div class="hero-art" aria-label="Illustration of a retro computer displaying the GitHub contribution grid">
+   <div class="art-label"><span>REWIND SYSTEM</span><span>V.01</span></div>
+   <div class="pixel-planet"></div><span class="pixel-plus p1">+</span><span class="pixel-plus p2">+</span><span class="pixel-plus p3">+</span>
+   <div class="sticker s1">HIGH<br>SCORE<span>★</span></div>
+   <div class="monitor">
+    <div class="monitor-top"><span>CR / 86</span><span>● ● ●</span></div>
+    <div class="crt">
+      <div class="crt-head"><span>REWIND.EXE</span><span>READY_</span></div>
+      <div class="crt-title">YOUR<br>2026<span id="heroYear">.</span></div>
+      <div class="crt-grid" id="artGrid" aria-hidden="true"></div>
+      <button type="button" id="crtStart" class="crt-command">&gt; PRESS START<span class="cursor">▊</span></button>
+    </div>
+    <div class="monitor-chin"><span class="power"></span><span class="vents">▰ ▰ ▰ ▰</span><span class="monitor-logo">COMMIT↶</span></div>
+   </div>
+   <div class="monitor-neck"></div><div class="monitor-foot"></div>
+   <div class="floppy"><div class="floppy-label">SAVE<br><b>YOUR YEAR</b><br><span>2026 / DATA</span></div><div class="floppy-metal"></div></div>
+   <div class="gamepad"><span class="dpad" aria-hidden="true">✚</span><span class="pad-bar"></span><button type="button" id="padTheme" class="pad-btn" title="Switch monitor color" aria-label="Switch retro monitor color">B</button><button type="button" id="padStart" class="pad-btn" title="Start your recap" aria-label="Start your recap">A</button></div>
+   <div class="ticket">NO FAKE STATS<br><b>100% YOU.</b></div>
+  </div>
+ </div>
+ <div class="ticker"><span>● REAL GITHUB DATA</span><span>★ PERSONAL MILESTONES</span><span>■ SHAREABLE CARDS</span><span>● REAL GITHUB DATA</span><span>★ PERSONAL MILESTONES</span></div>
+</section>
+<section id="how" class="how">
+ <div class="section-heading"><span class="tiny-label">THE PLAYBOOK</span><h2>Three steps.<br>One wild year.</h2></div>
+ <div class="steps">
+  <article class="step"><span class="step-num">01</span><div class="step-icon">⌨</div><h3>Plug in.</h3><p>Paste your public GitHub profile link or username. Pick the year you want to replay.</p></article>
+  <article class="step"><span class="step-num">02</span><div class="step-icon">▦</div><h3>See your story.</h3><p>Guess your own stats, explore your contribution history, and unlock your developer achievement.</p></article>
+  <article class="step"><span class="step-num">03</span><div class="step-icon">▣</div><h3>Save the score.</h3><p>Download an original share card or copy your recap link. Celebrate the things you built.</p></article>
+ </div>
+</section>
+<section id="data" class="data-section"><div><span class="tiny-label">TRANSPARENCY MODE</span><h2>Real activity.<br>Not a leaderboard.</h2></div><div><p>We use the contribution calendar GitHub displays on your public profile, plus available public repository and issue-search results. Private repository details stay private. Hidden activity, API limits and missing information are never replaced with invented numbers.</p><p>GitHub counts contributions differently from commits. Repository languages are based on public projects created during the chosen year, not every line of code you've written. Stars, when shown, are current totals.</p><a href="https://docs.github.com/en/account-and-profile/concepts/contributions-on-your-profile" target="_blank" rel="noopener noreferrer">About GitHub contributions ↗</a></div></section>
+</main>
+<section id="loading" class="loading" hidden aria-live="polite"><div class="loading-console"><span>COMMITREWIND / LOADING</span><h2 id="loadMessage">Reading your save file...</h2><div class="loading-bar"><span></span></div><p>Fetching the public contribution calendar and available project details.</p><button id="cancel" type="button">Cancel</button></div></section>
+<section id="experience" class="experience" hidden>
+ <div class="story-top"><button id="exit" class="small-button" aria-label="Exit recap">✕ EXIT</button><div class="story-top-center"><span id="storyCounter">01 / 13</span><span id="quizScore" aria-live="polite">ARCADE SCORE // 0</span></div><div class="story-actions"><button data-sound-toggle class="small-button sound-toggle" type="button" aria-pressed="true">SFX ON</button><button id="auto" class="small-button" aria-pressed="false">▶ AUTO</button></div></div>
+ <div id="progress" class="progress" aria-label="Story progress"></div>
+ <div class="story-layout">
+   <div class="side-copy"><div class="side-label">PLAYER DATA</div><span class="side-id" id="sideUser"></span><p id="sideYear"></p><div class="side-track" id="sideTrack"></div><div class="side-hint">Use <kbd>←</kbd> <kbd>→</kbd> or swipe.</div></div>
+   <article id="story" class="story" tabindex="0" aria-live="polite"></article>
+   <aside class="share-aside"><span class="side-label">SOCIAL SAVE</span><h3>Made to be shared.</h3><p>Download the current story as a portrait PNG with your real stats.</p><button id="download" class="outline-button">SAVE CARD ▣</button><button id="copy" class="outline-button">COPY LINK ⧉</button><div id="actionStatus" role="status"></div></aside>
+ </div>
+ <div class="story-bottom"><button id="prev" class="nav-btn">◀ BACK</button><span id="storyHint">TAP THROUGH YOUR YEAR</span><button id="next" class="nav-btn primary">NEXT ▶</button></div>
+ <div class="story-source" id="storySource"></div>
+</section>
+<footer id="footer"><span>Made for the people who build things.</span><span>Designed by Debangan Roy</span></footer>
+<script src="/app.js" defer></script>
+</body></html>
