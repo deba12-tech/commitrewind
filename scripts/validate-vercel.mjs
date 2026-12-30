@@ -6,6 +6,12 @@ import { daysForYear } from '../worker/index.js';
 
 const page = await readFile('dist/vercel/index.html','utf8');
 assert.match(page,/LOAD MY REWIND/);
+assert.match(page,/rel="canonical" href="https:\/\/commitrewind-ten\.vercel\.app\//);
+assert.match(page,/name="google-site-verification" content="[A-Za-z0-9_-]+"/);
+assert.match(page,/name="cr-analytics-id" content="G-[A-Z0-9]+"/);
+assert.match(await readFile('dist/vercel/robots.txt','utf8'),/Sitemap: https:\/\/commitrewind-ten\.vercel\.app\/sitemap\.xml/);
+assert.match(await readFile('dist/vercel/sitemap.xml','utf8'),/<loc>https:\/\/commitrewind-ten\.vercel\.app\/<\/loc>/);
+assert.ok((await readFile('dist/vercel/social-preview.jpg')).length>1000);
 const refs = [...page.matchAll(/(?:href|src)="(\/assets\/[a-z]+-[a-f0-9]{12}\.(?:css|js))"/g)].map(m => m[1]);
 assert.equal(new Set(refs).size,2);
 for (const path of refs) assert.ok((await readFile('dist/vercel'+path)).length > 100);

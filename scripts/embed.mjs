@@ -1,8 +1,13 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-const [template,style,client,core,engine,sfx,dash]=await Promise.all(['src/index.html','src/style.css','src/app.js','src/worker-core.mjs','src/arcade-engine.mjs','src/sfx.js','src/dash-ui.js'].map(x=>readFile(x,'utf8')));
-const app=engine.replace(/^export /gm,'')+'\n'+sfx+'\n'+dash+'\n'+client;
+const [template,style,client,core,engine,sfx,dash,analytics,rawConfig]=await Promise.all(['src/index.html','src/style.css','src/app.js','src/worker-core.mjs','src/arcade-engine.mjs','src/sfx.js','src/dash-ui.js','src/analytics.js','src/site-config.json'].map(x=>readFile(x,'utf8')));
+const config=JSON.parse(rawConfig);
+const id=process.env.GOOGLE_ANALYTICS_ID||config.analyticsMeasurementId||'';
+const verification=process.env.GOOGLE_SITE_VERIFICATION||config.googleSiteVerification||'';
+if(id&&!/^G-[A-Z0-9]{4,20}$/.test(id))throw new Error('Invalid GA4 measurement ID');
+if(verification&&!/^[A-Za-z0-9_-]{12,180}$/.test(verification))throw new Error('Invalid Google verification token');
+const app=engine.replace(/^export /gm,'')+'\n'+sfx+'\n'+dash+'\n'+analytics+'\n'+client;
 const shortHash=s=>createHash('sha256').update(s).digest('hex').slice(0,12);
 const stylePath='/assets/style-'+shortHash(style)+'.css',clientPath='/assets/app-'+shortHash(app)+'.js';
-const page=template.replace('/style.css"',stylePath+'"').replace('/app.js"',clientPath+'"');
+const page=template.replace('/style.css"',stylePath+'"').replace('/app.js"',clientPath+'"').replace('name="cr-analytics-id" content=""','name="cr-analytics-id" content="'+id+'"').replace('<!-- google-search-console-verification -->',verification?'<meta name="google-site-verification" content="'+verification+'">':'');
 await writeFile('worker/index.js','const STYLE_PATH='+JSON.stringify(stylePath)+';\nconst CLIENT_PATH='+JSON.stringify(clientPath)+';\nconst PAGE='+JSON.stringify(page)+';\nconst STYLE='+JSON.stringify(style)+';\nconst CLIENT='+JSON.stringify(app)+';\n'+core);

@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile, cp } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import worker from '../worker/index.js';
 
@@ -18,4 +18,5 @@ for (const path of [...new Set(assetPaths),'/favicon.svg']) {
   await mkdir(dirname(dest),{recursive:true});
   await writeFile(dest,Buffer.from(await response.arrayBuffer()));
 }
-console.log('Vercel static output ready: dist/vercel (HTML, CSS, JS, favicon)');
+await cp('static',root,{recursive:true});
+console.log('Vercel static output ready: HTML, CSS, JS, favicon, sitemap, robots and social image');

@@ -6,7 +6,7 @@
     "dev": "node scripts/embed.mjs && node scripts/dev.mjs",
     "build": "node scripts/embed.mjs && node scripts/build-vercel.mjs",
     "validate": "node scripts/validate-vercel.mjs",
-    "test": "node scripts/embed.mjs && node scripts/test.mjs && node scripts/test-dash.mjs",
+    "test": "node scripts/embed.mjs && node scripts/test.mjs && node scripts/test-dash.mjs && node scripts/test-analytics.mjs",
     "build:worker": "node scripts/embed.mjs && bash scripts/build.sh",
     "validate:worker": "node scripts/validate-artifact.mjs"
   },

@@ -10,9 +10,9 @@
 ![GitHub Public Data](https://img.shields.io/badge/DATA-PUBLIC_GITHUB-22243B?style=for-the-badge&logo=github)
 ![No Login](https://img.shields.io/badge/NO_LOGIN-REQUIRED-D9FA67?style=for-the-badge&labelColor=22243B)
 
-**[Explore the hosted preview](https://commit-rewind.pebblychart16.chatgpt.site/)** · [Features](#features) · [Screenshots](#screenshots) · [Run locally](#run-locally)
+**[Try CommitRewind](https://commitrewind-ten.vercel.app/)** · [Features](#features) · [Screenshots](#screenshots) · [Run locally](#run-locally)
 
-*The hosted preview currently requires owner access. The project can be run locally.*
+*Live on Vercel. The project can also be run locally.*
 
 <img src="docs/screenshots/01-landing.jpg" alt="CommitRewind retro blue landing page with a CRT computer and GitHub profile input" width="100%" />
 
@@ -160,6 +160,12 @@ CommitRewind/
 - The current year is measured through the current UTC day. Arcade XP and title unlocks are entertainment, not official GitHub achievements, global ranks, or productivity assessments.
 
 Sources: [GitHub contributions documentation](https://docs.github.com/en/account-and-profile/concepts/contributions-on-your-profile) · [GitHub REST API rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)
+
+## Search visibility and analytics
+
+The public landing page includes a canonical URL, Open Graph and social-card metadata, WebApplication structured data, and a sitemap at [sitemap.xml](https://commitrewind-ten.vercel.app/sitemap.xml). The robots file excludes the recap API. Google Search Console verification uses the verified production homepage meta tag. Search indexing is determined by Google, not by the app.
+
+Google Analytics 4 is optional and off by default. Only users who opt in on the public production site load the Google tag. Events use a canonical page location without profile parameters, and no usernames or selected years are sent as explicit analytics fields. Enhanced measurement is disabled; users can withdraw consent at any time. Advertising features and Google Signals are disabled in the tag settings.
 
 ## Creator
 

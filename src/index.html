@@ -2,7 +2,25 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark">
-<title>CommitRewind — Your year in code</title><meta name="description" content="Replay your real GitHub year as an interactive, retro arcade-style recap. No sign-in required.">
+<title>CommitRewind | Your GitHub Year in Review</title>
+<meta name="description" content="Replay your public GitHub year in an interactive developer recap. Explore contributions, streaks, coding milestones, retro arcade challenges and shareable cards. No login required.">
+<link rel="canonical" href="https://commitrewind-ten.vercel.app/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#3268de">
+<meta property="og:type" content="website"><meta property="og:site_name" content="CommitRewind">
+<meta property="og:title" content="CommitRewind | Your GitHub Year in Review">
+<meta property="og:description" content="Your year in code, replayed like an arcade game. Real public GitHub activity, interactive chapters and personalized achievements.">
+<meta property="og:url" content="https://commitrewind-ten.vercel.app/">
+<meta property="og:image" content="https://commitrewind-ten.vercel.app/social-preview.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CommitRewind retro blue homepage with original CRT computer illustration">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CommitRewind | Your GitHub Year in Review">
+<meta name="twitter:description" content="Turn your public GitHub contributions into a retro interactive year in review.">
+<meta name="twitter:image" content="https://commitrewind-ten.vercel.app/social-preview.jpg">
+<meta name="cr-analytics-id" content="">
+<!-- google-search-console-verification -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CommitRewind","url":"https://commitrewind-ten.vercel.app/","description":"Interactive annual recap of public GitHub contributions, projects and milestones.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","creator":{"@type":"Person","name":"Debangan Roy","url":"https://github.com/deba12-tech"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -57,6 +75,7 @@
  </div>
 </section>
 <section id="data" class="data-section"><div><span class="tiny-label">TRANSPARENCY MODE</span><h2>Real activity.<br>Not a leaderboard.</h2></div><div><p>We use the contribution calendar GitHub displays on your public profile, plus available public repository and issue-search results. Private repository details stay private. Hidden activity, API limits and missing information are never replaced with invented numbers.</p><p>GitHub counts contributions differently from commits. Repository languages are based on public projects created during the chosen year, not every line of code you've written. Stars, when shown, are current totals.</p><a href="https://docs.github.com/en/account-and-profile/concepts/contributions-on-your-profile" target="_blank" rel="noopener noreferrer">About GitHub contributions ↗</a></div></section>
+<section class="analytics-preferences" id="analyticsPreferences" hidden aria-label="Analytics privacy settings"><div><h2>Optional analytics</h2><p>Help improve CommitRewind by allowing Google Analytics to measure page visits and basic feature use. It may set cookies. Your GitHub username and selected year are not sent as analytics parameters. You can opt in or turn it off anytime.</p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google privacy policy</a></div><div class="analytics-choices"><button type="button" id="analyticsEnable" aria-pressed="false">Enable analytics</button><button type="button" id="analyticsDisable" aria-pressed="true">Keep analytics off</button><p role="status" id="analyticsStatus">Analytics off.</p></div></section>
 </main>
 <section id="loading" class="loading" hidden aria-live="polite"><div class="loading-console"><span>COMMITREWIND / LOADING</span><h2 id="loadMessage">Reading your save file...</h2><div class="loading-bar"><span></span></div><p>Fetching the public contribution calendar and available project details.</p><button id="cancel" type="button">Cancel</button></div></section>
 <section id="experience" class="experience" hidden>

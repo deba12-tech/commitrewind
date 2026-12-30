@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFile} from 'node:fs/promises';
+const script=await readFile('src/analytics.js','utf8');
+const cfg=JSON.parse(await readFile('src/site-config.json','utf8'));
+const origin=new URL(cfg.canonical).origin;
+const id=cfg.analyticsMeasurementId;
+const init=(url,prev=null)=>{
+ const loc=new URL(url),scripts=[],els={},attrs={},events=[];
+ for(const name of ['analyticsPreferences','analyticsEnable','analyticsDisable','analyticsStatus'])
+  els[name]={hidden:true,textContent:'',addEventListener(type,cb){events[name]=cb},setAttribute(k,v){attrs[name+':'+k]=v}};
+ let stored=prev;
+ const document={querySelector(sel){return sel.includes('cr-analytics-id')?{content:id}:{href:cfg.canonical}},getElementById(n){return els[n]},createElement(){return{}},head:{appendChild(x){scripts.push(x)}},cookie:''};
+ const window={};
+ const context=vm.createContext({document,window,location:loc,localStorage:{getItem(){return stored},setItem(k,v){stored=v}},URL,URLSearchParams,Set,Date,encodeURIComponent});
+ vm.runInContext(script+'\n;globalThis.analytics=CRAnalytics;',context);
+ return {window,scripts,els,events,attrs,context};
+};
+const first=init(origin+'/');
+assert.equal(first.scripts.length,0,'No Google requests before consent');
+assert.equal(first.els.analyticsPreferences.hidden,false);
+first.events.analyticsEnable();
+assert.equal(first.scripts.length,1);
+assert.match(first.scripts[0].src,/googletagmanager\.com\/gtag\/js\?id=G-/);
+first.context.analytics.event('recap_generated');
+const events=[...first.window.dataLayer].map(x=>Array.from(x));
+assert.equal(events.filter(x=>x[0]==='event'&&x[1]==='page_view').length,1);
+assert.ok(events.filter(x=>x[0]==='event').every(x=>x[2].page_location===cfg.canonical&&x[2].page_referrer===''));
+first.events.analyticsDisable();const size=first.window.dataLayer.length;
+first.context.analytics.event('recap_generated');assert.equal(first.window.dataLayer.length,size);
+assert.equal(first.window['ga-disable-'+id],true);
+assert.equal(init(origin+'/?user=fixture&year=2026','granted').scripts.length,0);
+assert.equal(init('https://preview.example/','granted').scripts.length,0);
+console.log('Analytics consent, opt-out, production-only collection and URL sanitization passed.');
