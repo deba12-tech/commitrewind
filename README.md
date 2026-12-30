@@ -122,7 +122,15 @@ npm run build
 npm run validate
 ```
 
-The build command uses Bash (Git Bash or WSL on Windows). It embeds the frontend and server logic into a Worker ES module. Deploy `dist/server/index.js` as a Worker with its `fetch` handler. A static-only host is not sufficient for the recap API. Hosting access and GitHub rate limits must be configured/considered for deployment.
+The default build uses Node.js and works on Windows, macOS and Linux. It generates fingerprinted static frontend files in `dist/vercel` and retains the Vercel Function at `api/recap.js`, which uses the existing public GitHub recap implementation.
+
+### Deploy to Vercel
+
+Import this repository in [Vercel](https://vercel.com/new). Use the **Other** framework preset and repository root. The checked-in `vercel.json` configures the build command (`npm run build`), output directory (`dist/vercel`) and serverless function duration. No environment variables or database are required for the public-data workflow. Do not deploy it as a static-only site: the `/api/recap` function is essential.
+
+The original Cloudflare Worker implementation remains available in `worker/index.js`. In a configured Cloudflare Sites checkout use `npm run build:worker` and `npm run validate:worker`. The Worker build expects the original hosting manifest.
+
+Deployment documentation: [Vercel Functions](https://vercel.com/docs/functions) · [Vercel build configuration](https://vercel.com/docs/builds/configure-a-build).
 
 ## Project structure
 

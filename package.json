@@ -4,8 +4,13 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/embed.mjs && node scripts/dev.mjs",
-    "build": "node scripts/embed.mjs && bash scripts/build.sh",
-    "validate": "node scripts/validate-artifact.mjs",
-    "test": "node scripts/embed.mjs && node scripts/test.mjs && node scripts/test-dash.mjs"
+    "build": "node scripts/embed.mjs && node scripts/build-vercel.mjs",
+    "validate": "node scripts/validate-vercel.mjs",
+    "test": "node scripts/embed.mjs && node scripts/test.mjs && node scripts/test-dash.mjs",
+    "build:worker": "node scripts/embed.mjs && bash scripts/build.sh",
+    "validate:worker": "node scripts/validate-artifact.mjs"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }
