@@ -29,6 +29,12 @@ assert.ok(events.filter(x=>x[0]==='event').every(x=>x[2].page_location===cfg.can
 first.events.analyticsDisable();const size=first.window.dataLayer.length;
 first.context.analytics.event('recap_generated');assert.equal(first.window.dataLayer.length,size);
 assert.equal(first.window['ga-disable-'+id],true);
+first.events.analyticsEnable();
+assert.equal(first.window['ga-disable-'+id],false);
+assert.equal(first.scripts.length,1,'Re-enable must not load two tags');
+const resumed=first.window.dataLayer.length;
+first.context.analytics.event('recap_generated');
+assert.equal(first.window.dataLayer.length,resumed+1);
 assert.equal(init(origin+'/?user=fixture&year=2026','granted').scripts.length,0);
 assert.equal(init('https://preview.example/','granted').scripts.length,0);
 console.log('Analytics consent, opt-out, production-only collection and URL sanitization passed.');

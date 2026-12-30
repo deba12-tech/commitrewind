@@ -18,7 +18,8 @@ const CRAnalytics=(()=>{
     window.gtag('event',name,{...params,send_to:id});
   }
   function start(){
-    if(!valid||!allowed||started)return;
+    if(!valid||!allowed)return;
+    if(started){window['ga-disable-'+id]=false;window.gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});return;}
     // Block the tag completely until consent. Keep public profile query strings out of GA.
     const query=new URLSearchParams(location.search);if(query.has('user')||query.has('year'))return;
     started=true;
@@ -38,7 +39,7 @@ const CRAnalytics=(()=>{
     if(!valid)return;
     enable.setAttribute('aria-pressed',String(allowed));
     disable.setAttribute('aria-pressed',String(!allowed));
-    status.textContent=allowed?'Analytics enabled on this device.':'Analytics off. No Google Analytics tag is loaded.';
+    status.textContent=allowed?'Analytics enabled on this device.':'Analytics off. Measurement is disabled.';
   }
   if(valid&&box&&enable&&disable&&status){
     box.hidden=false;
